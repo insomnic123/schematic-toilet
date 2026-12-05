@@ -1,0 +1,123 @@
+/* Styles for the whole app: plain black-on-white, early-2000s HTML look (Verdana controls,
+   Times New Roman title, square 1px borders). */
+
+/* Base page and form-control fonts. Double-tap zoom is turned off on touch screens. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: #fff; color: #000; }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+body { font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 11px; }
+input, select, textarea, button { font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 11px; color: #000; }
+code { font-family: "Courier New", Courier, monospace; }
+
+/* The app fills the window: title bar, toolbar, then the main area. 100dvh fits iPad Safari. */
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+
+/* Title bar: app name on the left, sheet name on the right. */
+.masthead { display: flex; align-items: baseline; gap: 10px; padding: 6px 8px 4px; border-bottom: 1px solid #000; }
+.logo { font-family: "Times New Roman", Times, serif; font-size: 22px; font-weight: bold; letter-spacing: -0.5px; }
+.doctitle { margin-left: auto; }
+.doctitle input { border: 1px solid #000; padding: 1px 3px; background: #fff; }
+
+/* Toolbar of square bordered buttons; the selected tool (.on) is inverted. */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 4px 8px; border-bottom: 1px solid #000; }
+.toolbar .sep { margin: 0 4px; }
+button { background: #fff; border: 1px solid #000; padding: 2px 7px; cursor: pointer; border-radius: 0; }
+button:hover { text-decoration: underline; }
+button:active, button.on { background: #000; color: #fff; }
+button:disabled { color: #999; border-color: #999; cursor: default; text-decoration: none; background: #fff; }
+
+/* Main area: palette and sheet side by side. */
+.main { flex: 1; display: flex; min-height: 0; }
+
+/* Parts palette: scrolls vertically; pan-y lets a sideways Pencil/finger drag pull a part out. */
+.palette { width: 196px; flex: none; overflow-y: auto; border-right: 1px solid #000; padding: 6px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.find { margin-bottom: 6px; }
+.find input { width: 140px; border: 1px solid #000; padding: 1px 3px; }
+/* Boxed, labelled groups (palette categories and properties sections). */
+fieldset { border: 1px solid #000; margin: 0 0 8px; padding: 4px 6px 6px; }
+legend { font-weight: bold; padding: 0 3px; }
+/* Two-column grid of palette items; the pressed item inverts. */
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.part { display: flex; flex-direction: column; align-items: center; padding: 3px 2px 2px; border: 1px solid transparent; cursor: grab; text-align: center; user-select: none; line-height: 1.15; }
+.part:hover { border-color: #000; }
+.part:active { background: #000; color: #fff; }
+.part:active svg * { stroke: #fff; }
+.part span { font-size: 10px; margin-top: 1px; }
+
+/* The drawing sheet. touch-action: none hands all touches to the app (pan, pinch, Pencil),
+   and long-press menus / text selection are turned off. */
+.sheet { flex: 1; position: relative; min-width: 0; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* Invisible click targets on pins; a box outline appears on hover. */
+.pinhit { fill: #000; fill-opacity: 0; stroke: none; cursor: crosshair; }
+.pinhit:hover { stroke: #000; stroke-width: 1; fill-opacity: 0; }
+
+/* Floating properties box (top right of the sheet) with a hard drop shadow. */
+.props { position: absolute; top: 10px; right: 10px; z-index: 7; width: 220px; max-height: calc(100% - 50px);
+  overflow-y: auto; padding: 6px; background: #fff; border: 1px solid #000; box-shadow: 3px 3px 0 #000; }
+.props > fieldset:last-of-type { margin-bottom: 6px; }
+.props table { border-collapse: collapse; width: 100%; }
+.props td { padding: 2px 2px; vertical-align: middle; }
+.props td:first-child { width: 60px; }
+.props input, .props select { width: 100%; border: 1px solid #000; padding: 1px 3px; background: #fff; }
+.props p { margin: 2px 0 6px; }
+/* Smaller helper text. */
+.small { font-size: 10px; }
+/* Block pin lists, one text box per side. */
+.pinbox { display: block; margin-bottom: 5px; }
+.pinbox textarea { display: block; width: 100%; border: 1px solid #000; font-family: "Courier New", Courier, monospace; font-size: 11px; resize: vertical; margin-top: 1px; }
+.btnrow { display: flex; gap: 4px; }
+/* Shortcut table in the "?" bubble. */
+.help { margin: 0; padding-left: 14px; }
+.help li { margin-bottom: 4px; }
+.keys td { padding: 1px 2px; }
+.keys { border-collapse: collapse; }
+.keys td:first-child { width: 78px; white-space: nowrap; }
+
+/* Multi-line text field for text boxes and rectangle labels. */
+.props textarea#prop-value { width: 100%; border: 1px solid #000; font-family: Arial, Helvetica, sans-serif; font-size: 11px; resize: vertical; }
+/* Width x height inputs side by side. */
+.wh { white-space: nowrap; }
+.wh input { width: 58px !important; }
+/* The in-place text editor drawn over the text being edited, with a dashed outline. */
+.inplace { position: absolute; z-index: 5; margin: 0; padding: 2px; border: 1px dashed #000; background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif; resize: none; overflow: hidden; outline: none; white-space: pre; box-sizing: border-box; }
+/* Checkbox rows (image grayscale / border). */
+.props label.chk { display: block; white-space: nowrap; }
+.props label.chk input { width: auto !important; margin: 0 4px 0 0; vertical-align: middle; }
+
+/* The "?" circle in the bottom-right corner; its shortcut list pops up on hover or focus. */
+.keysbubble { position: absolute; right: 10px; bottom: 10px; z-index: 6; }
+.keysbubble .q { display: block; width: 20px; height: 20px; line-height: 18px; text-align: center; border: 1px solid #000;
+  border-radius: 50%; background: #fff; font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; cursor: help; }
+.keysbubble .pop { display: none; position: absolute; right: 0; bottom: 26px; width: 250px; padding: 6px 8px; background: #fff; border: 1px solid #000; }
+.keysbubble:hover .pop, .keysbubble:focus .pop, .keysbubble:focus-within .pop { display: block; }
+.keysbubble .pop b { display: block; margin-bottom: 3px; }
+.keysbubble .keys td:first-child { width: 80px; white-space: nowrap; }
+.keysbubble .small { margin: 4px 0 0; }
+/* Autosave warning in the bottom-left corner. */
+.sheetnote { position: absolute; left: 10px; bottom: 10px; z-index: 6; padding: 2px 6px; background: #fff; border: 1px solid #000; font-size: 10px; }
+
+/* Colour picker row in the properties box. */
+.colorrow { display: flex; align-items: center; gap: 5px; margin: 0 0 6px; }
+.colorrow input[type=color] { width: 34px !important; height: 20px; padding: 0 1px; border: 1px solid #000; background: #fff; cursor: pointer; }
+.colorrow button { padding: 1px 5px; }
+
+/* The editor box while not editing: kept off-screen and invisible so it can be focused instantly. */
+.inplace.idle { left: -9999px; top: 0; width: 20px; height: 20px; opacity: 0; pointer-events: none; }
+/* Action bar (top left of the sheet) with buttons for the current task: finish wire, done, cancel... */
+.actbar { position: absolute; left: 10px; top: 10px; z-index: 7; display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid #000; }
+/* Stop long-presses on interface text from selecting it or opening menus on touch screens. */
+.part, .toolbar, .masthead { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Touch screens (iPad): bigger buttons and controls, and no hover outlines that stick after a tap. */
+@media (pointer: coarse) {
+  button { padding: 6px 10px; }
+  .toolbar { gap: 5px; }
+  .part { -webkit-user-drag: none; }
+  .part:hover { border-color: transparent; }
+  .props input, .props select { padding: 4px; font-size: 13px; }
+  .props textarea#prop-value, .pinbox textarea { font-size: 13px; }
+  .keysbubble .q { width: 28px; height: 28px; line-height: 26px; font-size: 16px; }
+  .colorrow input[type=color] { width: 44px !important; height: 30px; }
+}
