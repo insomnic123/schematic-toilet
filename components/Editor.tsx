@@ -1511,7 +1511,7 @@ export default function Editor() {
     <div className="app">
       {/* Title bar: app name and the editable sheet name. */}
       <div className="masthead">
-        <span className="logo">Schematic&nbsp;Toilet</span>
+        <span className="logo">Schematic&nbsp;T</span>
         <span className="doctitle">
           sheet:{' '}
           <input value={title} onChange={(e) => setTitle(e.target.value)} size={18} aria-label="Sheet title" />
